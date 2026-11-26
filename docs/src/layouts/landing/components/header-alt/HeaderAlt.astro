@@ -1,0 +1,300 @@
+---
+import { navConfig } from "@/config";
+import DesktopHeaderContent from "./DesktopHeaderContent.astro";
+import MobileHeaderContent from "./MobileHeaderContent.astro";
+import MobileMenu from "./MobileMenu.astro";
+---
+
+<header
+	id="landing-header"
+	class="sticky top-0 z-50 px-0 transition-[padding] duration-300"
+>
+	<div
+		class="header-shell mx-auto border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900"
+	>
+		<DesktopHeaderContent navConfig={navConfig} />
+		<MobileHeaderContent />
+	</div>
+</header>
+
+<MobileMenu navConfig={navConfig} />
+
+<script>
+	function syncHeaderDock() {
+		const header = document.getElementById("landing-header");
+		if (!header) return;
+
+		const isDocked = header.classList.contains("is-scrolled");
+		const shouldDock = isDocked ? window.scrollY > 8 : window.scrollY > 32;
+		header.classList.toggle("is-scrolled", shouldDock);
+	}
+
+	function closeMenu() {
+		const menu = document.getElementById("mobile-menu");
+		const menuToggle = document.getElementById("mobile-menu-toggle");
+
+		menu?.classList.add("invisible", "opacity-0", "pointer-events-none");
+		menu?.classList.remove("translate-y-0");
+		menu?.classList.add("translate-y-2");
+		menuToggle?.setAttribute("aria-expanded", "false");
+		menuToggle?.setAttribute("aria-label", "Open navigation");
+		document.body.style.overflow = "";
+	}
+
+	function toggleMenu() {
+		const menuToggle = document.getElementById("mobile-menu-toggle");
+		const menu = document.getElementById("mobile-menu");
+		const isOpen = menuToggle?.getAttribute("aria-expanded") === "true";
+		if (isOpen) {
+			closeMenu();
+			return;
+		}
+
+		menu?.classList.remove("invisible", "opacity-0", "pointer-events-none");
+		menu?.classList.remove("translate-y-2");
+		menu?.classList.add("translate-y-0");
+		menuToggle?.setAttribute("aria-expanded", "true");
+		menuToggle?.setAttribute("aria-label", "Close navigation");
+		document.body.style.overflow = "hidden";
+	}
+
+	document.addEventListener("click", (event) => {
+		const target = event.target;
+		if (!(target instanceof Element)) return;
+
+		const languageSelection = target.closest("[data-language-current]");
+		if (languageSelection) {
+			languageSelection.closest("details")?.removeAttribute("open");
+		} else if (!target.closest("[data-language-selector]")) {
+			document.querySelectorAll("[data-language-selector][open]").forEach((selector) => {
+				selector.removeAttribute("open");
+			});
+		}
+
+		if (target.closest("[data-theme-toggle]")) {
+			const isDark = document.documentElement.classList.toggle("dark");
+			localStorage.setItem("theme", isDark ? "dark" : "light");
+		}
+
+		if (target.closest("#mobile-menu-toggle")) toggleMenu();
+		if (target.closest("#mobile-menu-close, .mobile-nav-link")) closeMenu();
+	});
+
+	document.addEventListener("keydown", (event) => {
+		if (event.key === "Escape") {
+			closeMenu();
+			document.querySelectorAll("[data-language-selector][open]").forEach((selector) => {
+				selector.removeAttribute("open");
+			});
+		}
+	});
+
+	window.addEventListener("scroll", syncHeaderDock, { passive: true });
+	document.addEventListener("astro:after-swap", syncHeaderDock);
+	syncHeaderDock();
+</script>
+
+<style>
+	.header-shell {
+		position: relative;
+		width: 100%;
+		interpolate-size: allow-keywords;
+		transition:
+			width 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+			border-color 300ms ease,
+			border-radius 300ms ease,
+			background-color 300ms ease,
+			box-shadow 300ms ease,
+			backdrop-filter 300ms ease;
+	}
+
+	#landing-header.is-scrolled {
+		padding-top: 0.625rem;
+	}
+
+	#landing-header.is-scrolled .header-shell {
+		width: max-content;
+		max-width: calc(100vw - 2rem);
+		margin-inline: auto;
+		border: 1px solid rgb(209 213 219 / 75%);
+		border-radius: 0.75rem;
+		background-color: rgb(255 255 255 / 52%);
+		box-shadow:
+			0 8px 28px rgb(15 23 42 / 12%),
+			inset 0 1px rgb(255 255 255 / 48%);
+		-webkit-backdrop-filter: blur(28px) saturate(180%);
+		backdrop-filter: blur(28px) saturate(180%);
+	}
+
+	:global(#landing-header .header-shell > div) {
+		width: 100%;
+		interpolate-size: allow-keywords;
+		transition:
+			width 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+			height 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+			padding 300ms ease,
+			gap 300ms ease;
+	}
+
+	:global(.dark) #landing-header.is-scrolled .header-shell {
+		border-color: rgb(75 85 99 / 75%);
+		background-color: rgb(17 24 39 / 42%);
+		box-shadow:
+			0 8px 28px rgb(0 0 0 / 26%),
+			inset 0 1px rgb(255 255 255 / 12%);
+	}
+
+	:global(#landing-header.is-scrolled .header-shell > div) {
+		height: 3.75rem;
+		width: max-content;
+		max-width: calc(100vw - 2rem);
+	}
+
+	:global(#landing-header.is-scrolled .brand-image) {
+		height: 2.75rem;
+		width: 2.75rem;
+	}
+
+	:global(#landing-header .brand-image) {
+		transition:
+			width 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+			height 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	:global(#landing-header.is-scrolled .header-nav-link) {
+		width: 3.375rem;
+		height: 3.375rem;
+		padding: 0;
+		font-size: 0.8125rem;
+	}
+
+	:global(#landing-header .header-nav-link) {
+		transition:
+			width 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+			height 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+			padding 300ms ease,
+			font-size 300ms ease,
+			color 150ms ease;
+	}
+
+	:global(#landing-header.is-scrolled .header-nav-icon) {
+		width: 1.625rem;
+		height: 1.625rem;
+		opacity: 1;
+		transform: scale(1);
+	}
+
+	:global(#landing-header.is-scrolled .header-nav-label) {
+		opacity: 0;
+		transform: scale(0.92);
+	}
+
+	:global(#landing-header .header-nav-label),
+	:global(#landing-header .header-nav-icon) {
+		grid-area: 1 / 1;
+		transition:
+			opacity 160ms ease,
+			transform 160ms ease;
+	}
+
+	:global(#landing-header .header-nav-link:not(.dock-only-link)) {
+		display: inline-grid;
+		grid-template: 1fr / 1fr;
+		place-items: center;
+	}
+
+	:global(#landing-header .header-nav-icon) {
+		display: block;
+		opacity: 0;
+		transform: scale(0.92);
+	}
+
+	:global(#landing-header.is-scrolled .header-shell > div:first-child) {
+		grid-template-columns: auto auto auto;
+		justify-content: center;
+		gap: 0.75rem;
+		padding-inline: 1rem;
+	}
+
+	:global(#landing-header.is-scrolled .dock-only-link) {
+		display: inline-grid;
+	}
+
+	:global(#landing-header.is-scrolled .dock-moved-link) {
+		display: none;
+	}
+
+	:global(#landing-header.is-scrolled .header-shell nav[aria-label]) {
+		gap: 0.5rem;
+	}
+
+	:global(#landing-header .header-shell nav[aria-label]) {
+		transition: gap 300ms ease;
+	}
+
+	:global(#landing-header.is-scrolled .header-shell nav[aria-label="More navigation"]) {
+		gap: 0.5rem;
+	}
+
+	:global(#landing-header #desktop-actions) {
+		transition: gap 300ms ease;
+	}
+
+	:global(#landing-header.is-scrolled #desktop-actions) {
+		gap: 0.5rem;
+	}
+
+	:global(#landing-header.is-scrolled #desktop-actions [data-language-selector]) {
+		margin-right: 1rem;
+	}
+
+	:global(#landing-header.is-scrolled .language-trigger) {
+		padding-inline: 0;
+	}
+
+	:global(#landing-header .language-trigger) {
+		transition: padding 300ms ease;
+	}
+
+	:global(#landing-header.is-scrolled .language-trigger svg) {
+		display: none;
+	}
+
+	:global(#landing-header.is-scrolled .download-action) {
+		height: 2.75rem;
+		padding-inline: 0.75rem;
+	}
+
+	:global(#landing-header .download-action) {
+		transition:
+			height 300ms ease,
+			padding 300ms ease,
+			background-color 150ms ease;
+	}
+
+	@media (max-width: 1023px) {
+		#landing-header.is-scrolled .header-shell {
+			width: calc(100vw - 2rem);
+		}
+
+		:global(#landing-header.is-scrolled .header-shell > div:last-child) {
+			width: 100%;
+			max-width: none;
+			height: 4rem;
+			padding-inline: 1rem;
+		}
+
+		:global(#landing-header.is-scrolled .header-shell > div:last-child .brand-image) {
+			width: 3.5rem;
+			height: 3.5rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		#landing-header *,
+		#landing-header *::before,
+		#landing-header *::after {
+			transition-duration: 0.01ms !important;
+		}
+	}
+</style>

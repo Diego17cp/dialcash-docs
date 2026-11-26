@@ -1,0 +1,26 @@
+---
+import { Icon } from "astro-icon/components";
+import Brand from "./Brand.astro";
+import LanguageSelector from "./LanguageSelector.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+---
+
+<div class="relative flex h-16 items-center justify-between px-4 lg:hidden">
+	<button
+		type="button"
+		id="mobile-menu-toggle"
+		class="inline-flex size-10 cursor-pointer items-center justify-center text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:text-gray-200"
+		aria-label="Open navigation"
+		aria-controls="mobile-menu"
+		aria-expanded="false"
+	>
+		<Icon name="tabler:menu-2" class="menu-icon size-6" />
+	</button>
+	<div class="absolute left-1/2 -translate-x-1/2">
+		<Brand />
+	</div>
+	<div class="flex items-center gap-2">
+		<LanguageSelector />
+		<ThemeToggle mobile />
+	</div>
+</div>

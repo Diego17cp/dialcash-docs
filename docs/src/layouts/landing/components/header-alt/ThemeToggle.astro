@@ -1,0 +1,23 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+	mobile?: boolean;
+}
+
+const { mobile = false } = Astro.props;
+---
+
+<button
+	type="button"
+	data-theme-toggle
+	class:list={[
+		"inline-flex size-9 cursor-pointer items-center justify-center text-gray-600 transition-colors hover:text-gray-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:text-gray-300 dark:hover:text-white",
+		mobile ? "lg:hidden" : "hidden lg:inline-flex",
+	]}
+	aria-label="Toggle theme"
+	title="Toggle theme"
+>
+	<Icon name="tabler:sun" class="size-6 dark:hidden" />
+	<Icon name="tabler:moon" class="hidden size-6 dark:block" />
+</button>

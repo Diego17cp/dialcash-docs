@@ -1,0 +1,32 @@
+---
+import { Icon } from "astro-icon/components";
+import { GITHUB_LINKS } from "@/constants";
+import LanguageSelector from "./LanguageSelector.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+---
+
+<div id="desktop-actions" class="flex items-center gap-2.5">
+	<a
+		href={GITHUB_LINKS.REPO}
+		target="_blank"
+		rel="noopener noreferrer"
+		class="hidden size-9 items-center justify-center text-gray-600 transition-colors hover:text-gray-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:text-gray-300 dark:hover:text-white lg:inline-flex"
+		aria-label="DialCash on GitHub"
+		title="GitHub"
+	>
+		<Icon name="tabler:brand-github" class="size-6" />
+	</a>
+	<ThemeToggle />
+	<div class="hidden lg:block">
+		<LanguageSelector />
+	</div>
+	<a
+		href="/download"
+		aria-label="Download DialCash"
+		title="Download"
+		class="download-action hidden items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:inline-flex"
+	>
+		<Icon name="tabler:download" class="size-4" />
+		<span class="download-label">Download</span>
+	</a>
+</div>

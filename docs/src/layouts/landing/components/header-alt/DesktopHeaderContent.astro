@@ -1,0 +1,86 @@
+---
+import { Icon } from "astro-icon/components";
+import type { NavConfig } from "@/config";
+import Brand from "./Brand.astro";
+import HeaderActions from "./HeaderActions.astro";
+
+interface Props {
+	navConfig: NavConfig;
+}
+
+const { navConfig } = Astro.props;
+const splitIndex = Math.ceil(navConfig.items.length / 2);
+const leftItems = navConfig.items.slice(0, splitIndex);
+const rightItems = navConfig.items.slice(splitIndex);
+const dockMovedItem = rightItems[0];
+const navIcons: Record<string, string> = {
+	FAQ: "tabler:help-circle",
+	Guide: "tabler:book",
+	Tutorials: "tabler:school",
+	Blog: "tabler:article",
+	Support: "tabler:message-circle",
+};
+---
+
+<div class="hidden h-[4.75rem] grid-cols-[1fr_auto_1fr] items-center gap-7 px-6 lg:grid">
+	<nav aria-label="Main navigation" class="flex items-center justify-end gap-5">
+		{
+			leftItems.map((item) => (
+				<a
+					href={item.href}
+					aria-current={Astro.url.pathname === item.href ? "page" : undefined}
+					aria-label={item.label}
+					title={item.label}
+					class="header-nav-link inline-flex cursor-pointer items-center justify-center whitespace-nowrap px-1 py-2 text-sm font-medium text-gray-600 transition-colors hover:text-gray-950 aria-[current=page]:text-primary dark:text-gray-300 dark:hover:text-white"
+				>
+					<span class="header-nav-label">{item.label}</span>
+					<Icon
+						name={navIcons[item.label] ?? "tabler:home"}
+						class="header-nav-icon hidden size-5"
+					/>
+				</a>
+			))
+		}
+		{dockMovedItem && (
+			<a
+				href={dockMovedItem.href}
+				aria-current={Astro.url.pathname === dockMovedItem.href ? "page" : undefined}
+				aria-label={dockMovedItem.label}
+				title={dockMovedItem.label}
+				class="header-nav-link dock-only-link hidden cursor-pointer items-center justify-center text-gray-600 transition-colors hover:text-gray-950 aria-[current=page]:text-primary dark:text-gray-300 dark:hover:text-white"
+			>
+				<span class="header-nav-label">{dockMovedItem.label}</span>
+				<Icon
+					name={navIcons[dockMovedItem.label] ?? "tabler:home"}
+					class="header-nav-icon hidden size-5"
+				/>
+			</a>
+		)}
+	</nav>
+	<Brand />
+	<div class="flex items-center justify-start gap-5">
+		<nav aria-label="More navigation" class="flex items-center gap-5">
+			{
+				rightItems.map((item) => (
+					<a
+						href={item.href}
+						aria-current={Astro.url.pathname === item.href ? "page" : undefined}
+						aria-label={item.label}
+						title={item.label}
+						class:list={[
+							"header-nav-link inline-flex cursor-pointer items-center justify-center whitespace-nowrap px-1 py-2 text-sm font-medium text-gray-600 transition-colors hover:text-gray-950 aria-[current=page]:text-primary dark:text-gray-300 dark:hover:text-white",
+							item === dockMovedItem && "dock-moved-link",
+						]}
+					>
+						<span class="header-nav-label">{item.label}</span>
+						<Icon
+							name={navIcons[item.label] ?? "tabler:home"}
+							class="header-nav-icon hidden size-5"
+						/>
+					</a>
+				))
+			}
+		</nav>
+		<HeaderActions />
+	</div>
+</div>

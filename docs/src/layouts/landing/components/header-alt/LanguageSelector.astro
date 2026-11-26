@@ -1,0 +1,54 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<div class="relative inline-flex">
+	<details data-language-selector class="relative">
+		<summary
+			class="language-trigger inline-flex cursor-pointer list-none items-center gap-1 rounded-md px-2 py-2 text-sm text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:text-gray-200 dark:hover:bg-white/10 [&::-webkit-details-marker]:hidden"
+			aria-label="Choose language"
+		>
+			<span class="flag-emoji text-base leading-none" aria-hidden="true">🇺🇸</span>
+			<Icon name="tabler:chevron-down" class="size-3.5" />
+		</summary>
+		<div
+			class="absolute right-0 top-full z-[70] mt-2 min-w-48 rounded-lg border border-gray-200 bg-white p-1 shadow-xl dark:border-gray-700 dark:bg-gray-900"
+			role="menu"
+			aria-label="Language"
+		>
+			<button
+				type="button"
+				data-language-current
+				class="flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm text-gray-900 hover:bg-gray-100 dark:text-white dark:hover:bg-gray-800"
+				role="menuitemradio"
+				aria-checked="true"
+			>
+				<span class="flag-emoji text-base leading-none" aria-hidden="true">🇺🇸</span>
+				<span class="flex-1">English</span>
+				<Icon name="tabler:check" class="size-4 text-primary" />
+			</button>
+			<button
+				type="button"
+				disabled
+				class="flex w-full cursor-not-allowed items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm text-gray-400 dark:text-gray-500"
+				role="menuitem"
+				title="Spanish translation is coming soon"
+			>
+				<span class="flag-emoji text-base leading-none" aria-hidden="true">🇪🇸</span>
+				<span class="flex-1">Español</span>
+				<span class="text-xs">Soon</span>
+			</button>
+		</div>
+	</details>
+</div>
+
+<style>
+	.flag-emoji {
+		font-family:
+			"Apple Color Emoji",
+			"Segoe UI Emoji",
+			"Noto Color Emoji",
+			sans-serif;
+		font-variant-emoji: emoji;
+	}
+</style>

@@ -1,0 +1,21 @@
+---
+import darkLogo from "@/assets/brand/dark-logo.webp";
+import lightLogo from "@/assets/brand/light-logo.webp";
+---
+
+<a
+	href="/"
+	class="header-brand group flex items-center justify-center"
+	aria-label="DialCash home"
+>
+	<img
+		src={darkLogo.src}
+		alt="DialCash"
+		class="brand-image size-16 object-contain dark:hidden"
+	/>
+	<img
+		src={lightLogo.src}
+		alt="DialCash"
+		class="brand-image hidden size-16 object-contain dark:block"
+	/>
+</a>

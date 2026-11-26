@@ -1,0 +1,74 @@
+---
+import { Icon } from "astro-icon/components";
+import type { NavConfig } from "@/config";
+import { GITHUB_LINKS } from "@/constants";
+import Brand from "./Brand.astro";
+
+interface Props {
+	navConfig: NavConfig;
+}
+
+const { navConfig } = Astro.props;
+---
+
+<div
+	id="mobile-menu"
+	class="invisible pointer-events-none fixed inset-0 z-[60] h-dvh translate-y-2 overflow-y-auto overscroll-contain bg-white px-5 pb-8 pt-[env(safe-area-inset-top)] opacity-0 transition-all duration-200 dark:bg-gray-950 lg:hidden"
+	role="dialog"
+	aria-modal="true"
+	aria-label="Mobile navigation"
+>
+	<div class="mx-auto flex min-h-full w-full max-w-2xl flex-col">
+		<div
+			class="relative flex h-16 shrink-0 items-center justify-between border-b border-gray-200 dark:border-gray-800"
+		>
+			<span class="size-10" aria-hidden="true"></span>
+			<div class="absolute left-1/2 -translate-x-1/2">
+				<Brand />
+			</div>
+			<button
+				type="button"
+				id="mobile-menu-close"
+				class="inline-flex size-10 cursor-pointer items-center justify-center rounded-md text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:text-gray-200 dark:hover:bg-white/10"
+				aria-label="Close navigation"
+			>
+				<Icon name="tabler:x" class="size-6" />
+			</button>
+		</div>
+		<nav class="divide-y divide-gray-200 dark:divide-gray-800">
+			{
+				navConfig.items.map((item) => (
+					<a
+						href={item.href}
+						class="mobile-nav-link block py-5 text-gray-950 dark:text-white"
+					>
+						<span class="block text-xl font-semibold tracking-tight">{item.label}</span>
+						{item.description && (
+							<span class="mt-1 block text-sm text-gray-500 dark:text-gray-400">
+								{item.description}
+							</span>
+						)}
+					</a>
+				))
+			}
+		</nav>
+		<div class="mt-6 flex flex-col gap-4 border-t border-gray-200 pt-5 dark:border-gray-800">
+			<a
+				href="/download"
+				class="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 text-sm font-semibold text-white hover:bg-secondary"
+			>
+				<Icon name="tabler:download" class="size-4" />
+				Download DialCash
+			</a>
+			<a
+				href={GITHUB_LINKS.REPO}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="inline-flex cursor-pointer items-center gap-2 py-2 text-sm font-medium text-gray-700 dark:text-gray-200"
+			>
+				<Icon name="github" class="size-5" />
+				View on GitHub
+			</a>
+		</div>
+	</div>
+</div>
