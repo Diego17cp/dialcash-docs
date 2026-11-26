@@ -1,48 +1,87 @@
 ---
 import { Icon } from "astro-icon/components";
+import { DOWNLOAD_PLATFORMS } from "./platforms.config";
 ---
 
-<div class="space-y-8">
-    <div class="space-y-4">
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl text-center md:text-left font-bold font-titles text-gray-900 dark:text-white leading-tight">
-            Control your money
-            <span class="block text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-orange-500 dark:from-blue-400 dark:to-accent">
-                without complications
-            </span>
-        </h1>
-        
-        <h2 class="text-xl text-center md:text-left font-body sm:text-3xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl">
-            Dialcash helps you track, understand and organize your personal finances from your phone
-        </h2>
-    </div>
-    <div class="flex flex-col sm:flex-row gap-4">
-        <a 
-            href="/download"
-            class="group inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-semibold text-white bg-linear-to-r from-blue-600 to-accent hover:from-blue-700 hover:to-accent rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-        >
-            <Icon name="tabler-download" class="w-6 h-6" />
-            <span>Download app</span>
-        </a>
-        <a 
-            href="#how-it-works"
-            class="group inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-semibold text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-full shadow-md hover:shadow-lg transition-all duration-300 border border-gray-200 dark:border-gray-700 transform hover:scale-105"
-        >
-            <span>See how it works</span>
-            <Icon name="right-arrow" class="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-        </a>
-    </div>
-    <div class="flex flex-wrap gap-3 pt-4 justify-center md:justify-start">
-        <div class="flex items-center gap-2 px-4 py-2 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-full border border-gray-200 dark:border-gray-700">
-            <Icon name="tabler-check" class="w-5 h-5 text-green-500" />
-            <span class="text-sm text-gray-700 dark:text-gray-300">Free</span>
-        </div>
-        <div class="flex items-center gap-2 px-4 py-2 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-full border border-gray-200 dark:border-gray-700">
-            <Icon name="tabler-check" class="w-5 h-5 text-green-500" />
-            <span class="text-sm text-gray-700 dark:text-gray-300">Easy to use</span>
-        </div>
-        <div class="flex items-center gap-2 px-4 py-2 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-full border border-gray-200 dark:border-gray-700">
-            <Icon name="tabler-check" class="w-5 h-5 text-green-500" />
-            <span class="text-sm text-gray-700 dark:text-gray-300">Secure</span>
-        </div>
-    </div>
+<div class="max-w-2xl">
+	<h1
+		class="font-titles text-4xl font-bold leading-tight tracking-tight text-gray-950 sm:text-5xl lg:text-6xl dark:text-white"
+	>
+		Control your money.
+		<span class="block">Keep it simple.</span>
+	</h1>
+
+	<p
+		class="mt-6 max-w-xl text-lg leading-relaxed text-gray-600 sm:text-xl dark:text-gray-300"
+	>
+		A personal finance app for Android to organize your accounts, income, and
+		expenses. Track your money offline, with your data stored on your device.
+	</p>
+
+	<div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+		<a
+			href="/download"
+			class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto"
+		>
+			<Icon name="tabler:download" class="size-5" />
+			<span>Download for Android</span>
+		</a>
+
+		<div class="flex items-center gap-2">
+			{
+				DOWNLOAD_PLATFORMS.map((platform) => (
+					platform.link ? (
+						<a
+							href={platform.link}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label={`Get DialCash via ${platform.platform}`}
+							title={platform.platform}
+							class:list={[
+								"inline-flex shrink-0 items-center justify-center rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+								platform.variant === "google-play"
+									? "h-10 w-[8.5rem] cursor-pointer gap-2 bg-black px-2.5 text-white hover:bg-gray-900"
+									: "size-10 cursor-pointer text-gray-600 hover:text-gray-950 dark:text-gray-300 dark:hover:text-white",
+							]}
+						>
+							<Icon name={platform.icon} class="size-6" />
+							{platform.variant === "google-play" && (
+								<span class="flex flex-col items-start leading-none">
+									<span class="text-[0.55rem] tracking-wide">GET IT ON</span>
+									<span class="mt-1 text-sm font-semibold">Google Play</span>
+								</span>
+							)}
+						</a>
+					) : (
+						<span
+							aria-disabled="true"
+							title={`${platform.platform} preview only - not yet available`}
+							class:list={[
+								"inline-flex shrink-0 items-center justify-center rounded-md",
+								platform.variant === "google-play"
+									? "h-10 w-[8.5rem] gap-2 bg-black px-2.5 text-white"
+									: "size-10 text-green-700 opacity-60 dark:text-green-400",
+							]}
+						>
+							<Icon name={platform.icon} class="size-6" />
+							{platform.variant === "google-play" && (
+								<span class="flex flex-col items-start leading-none">
+									<span class="text-[0.55rem] tracking-wide">GET IT ON</span>
+									<span class="mt-1 text-sm font-semibold">Google Play</span>
+								</span>
+							)}
+						</span>
+					)
+				))
+			}
+		</div>
+	</div>
+
+	<a
+		href="#how-it-works"
+		class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-secondary"
+	>
+		<span>See how it works</span>
+		<Icon name="tabler:arrow-right" class="size-4" />
+	</a>
 </div>
