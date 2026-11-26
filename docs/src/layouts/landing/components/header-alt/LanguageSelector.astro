@@ -8,7 +8,7 @@ import { Icon } from "astro-icon/components";
 			class="language-trigger inline-flex cursor-pointer list-none items-center gap-1 rounded-md px-2 py-2 text-sm text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:text-gray-200 dark:hover:bg-white/10 [&::-webkit-details-marker]:hidden"
 			aria-label="Choose language"
 		>
-			<span class="flag-emoji text-base leading-none" aria-hidden="true">🇺🇸</span>
+			<Icon name="tabler:language" class="size-5" />
 			<Icon name="tabler:chevron-down" class="size-3.5" />
 		</summary>
 		<div
@@ -23,7 +23,7 @@ import { Icon } from "astro-icon/components";
 				role="menuitemradio"
 				aria-checked="true"
 			>
-				<span class="flag-emoji text-base leading-none" aria-hidden="true">🇺🇸</span>
+				<Icon name="tabler:language" class="size-5" />
 				<span class="flex-1">English</span>
 				<Icon name="tabler:check" class="size-4 text-primary" />
 			</button>
@@ -34,21 +34,10 @@ import { Icon } from "astro-icon/components";
 				role="menuitem"
 				title="Spanish translation is coming soon"
 			>
-				<span class="flag-emoji text-base leading-none" aria-hidden="true">🇪🇸</span>
+				<Icon name="tabler:language" class="size-5" />
 				<span class="flex-1">Español</span>
 				<span class="text-xs">Soon</span>
 			</button>
 		</div>
 	</details>
 </div>
-
-<style>
-	.flag-emoji {
-		font-family:
-			"Apple Color Emoji",
-			"Segoe UI Emoji",
-			"Noto Color Emoji",
-			sans-serif;
-		font-variant-emoji: emoji;
-	}
-</style>
