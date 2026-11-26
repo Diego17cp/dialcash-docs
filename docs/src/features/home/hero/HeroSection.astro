@@ -11,16 +11,24 @@ import heroMockup from "@/assets/mockups/hero_mockup.webp";
 			<HeroInfo />
 		</div>
 
-		<div
-			class="-mx-4 max-w-3xl overflow-hidden rounded-2xl border border-gray-200/80 shadow-lg shadow-gray-950/10 sm:mx-0 dark:border-gray-700/80"
-		>
+		<div class="relative mx-auto mt-12 aspect-[1.05] w-full max-w-3xl sm:aspect-[1.2] lg:mt-0 lg:aspect-[1.15]">
+			<div
+				aria-hidden="true"
+				class="absolute right-[2%] top-[27%] h-[46%] w-[44%] rounded-[2rem] bg-accent"
+			>
+			</div>
+			<div
+				aria-hidden="true"
+				class="absolute inset-x-[5%] top-[15%] bottom-[15%] rounded-[2rem] bg-secondary"
+			>
+			</div>
 			<img
 				src={heroMockup.src}
 				alt="DialCash app screens showing the finance dashboard and an income entry"
 				width="1920"
-				height="1440"
+				height="1536"
 				fetchpriority="high"
-				class="block aspect-[4/3] w-full scale-[1.14] object-cover"
+				class="absolute left-1/2 top-1/2 z-10 block w-[145%] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain sm:w-[125%] lg:w-[120%]"
 			/>
 		</div>
 	</div>
