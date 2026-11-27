@@ -9,6 +9,11 @@ interface Props {
 }
 
 const { navConfig } = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const isCurrentPage = (href: string) => {
+	const normalizedHref = href.replace(/\/+$/, "") || "/";
+	return currentPath === normalizedHref || currentPath.startsWith(`${normalizedHref}/`);
+};
 ---
 
 <div
@@ -40,7 +45,8 @@ const { navConfig } = Astro.props;
 				navConfig.items.map((item) => (
 					<a
 						href={item.href}
-						class="mobile-nav-link block py-5 text-gray-950 dark:text-white"
+						aria-current={isCurrentPage(item.href) ? "page" : undefined}
+						class="mobile-nav-link block py-5 text-gray-950 aria-[current=page]:font-semibold aria-[current=page]:text-primary dark:text-white"
 					>
 						<span class="block text-xl font-semibold tracking-tight">{item.label}</span>
 						{item.description && (

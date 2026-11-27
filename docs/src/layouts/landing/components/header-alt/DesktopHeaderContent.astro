@@ -13,6 +13,12 @@ const splitIndex = Math.ceil(navConfig.items.length / 2);
 const leftItems = navConfig.items.slice(0, splitIndex);
 const rightItems = navConfig.items.slice(splitIndex);
 const dockMovedItem = rightItems[0];
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const normalizePath = (path: string) => path.replace(/\/+$/, "") || "/";
+const isCurrentPage = (href: string) => {
+	const normalizedHref = normalizePath(href);
+	return currentPath === normalizedHref || currentPath.startsWith(`${normalizedHref}/`);
+};
 const navIcons: Record<string, string> = {
 	FAQ: "tabler:help-circle",
 	Guide: "tabler:book",
@@ -28,7 +34,7 @@ const navIcons: Record<string, string> = {
 			leftItems.map((item) => (
 				<a
 					href={item.href}
-					aria-current={Astro.url.pathname === item.href ? "page" : undefined}
+					aria-current={isCurrentPage(item.href) ? "page" : undefined}
 					aria-label={item.label}
 					title={item.label}
 					class="header-nav-link inline-flex cursor-pointer items-center justify-center whitespace-nowrap px-1 py-2 text-sm font-medium text-gray-600 transition-colors hover:text-gray-950 aria-[current=page]:text-primary dark:text-gray-300 dark:hover:text-white"
@@ -44,7 +50,7 @@ const navIcons: Record<string, string> = {
 		{dockMovedItem && (
 			<a
 				href={dockMovedItem.href}
-				aria-current={Astro.url.pathname === dockMovedItem.href ? "page" : undefined}
+				aria-current={isCurrentPage(dockMovedItem.href) ? "page" : undefined}
 				aria-label={dockMovedItem.label}
 				title={dockMovedItem.label}
 				class="header-nav-link dock-only-link hidden cursor-pointer items-center justify-center text-gray-600 transition-colors hover:text-gray-950 aria-[current=page]:text-primary dark:text-gray-300 dark:hover:text-white"
@@ -64,7 +70,7 @@ const navIcons: Record<string, string> = {
 				rightItems.map((item) => (
 					<a
 						href={item.href}
-						aria-current={Astro.url.pathname === item.href ? "page" : undefined}
+						aria-current={isCurrentPage(item.href) ? "page" : undefined}
 						aria-label={item.label}
 						title={item.label}
 						class:list={[
