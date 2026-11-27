@@ -1,58 +1,171 @@
 ---
 import { Icon } from "astro-icon/components";
+import wallet from "@/assets/illustrations/3d/wallet/wallet_perspective.png";
+import cash from "@/assets/illustrations/3d/cash/cash_front.png";
+import calculator from "@/assets/illustrations/3d/calculator/calculator_front.png";
+import shield from "@/assets/illustrations/3d/shield/shield_perspective.png";
+import coin from "@/assets/illustrations/3d/coin/coin_perspective.png";
 ---
 
-<section class="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-linear-to-b from-gray-50/50 to-transparent dark:from-gray-900/50">
-    <div class="relative max-w-4xl mx-auto text-center">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-            <span class="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full text-sm font-semibold mb-4">
-                <Icon name="tabler-rocket" class="w-4 h-4" />
-            <span>Start Your Financial Journey</span>
-            </span>
-            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-titles font-bold text-gray-900 dark:text-white mb-6">
-                Ready to take control of
-                <span class="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-orange-500 dark:from-blue-400 dark:to-accent">
-                    your money?
-                </span>
-            </h2>
-            <p class="text-lg sm:text-xl font-body text-gray-600 dark:text-gray-300">
-                Join thousands of users who've simplified their finances with Dialcash. Download now and start tracking in seconds.
-            </p>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
-            <a 
-                href="/download"
-                class="group inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-semibold text-blue-600 bg-white hover:bg-gray-50 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-            >
-                <Icon name="tabler-download" class="w-6 h-6" />
-                <span>Download for free</span>
-            </a>
-            
-            <a 
-                href="/guide"
-                class="group inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-semibold text-gray-700 dark:text-gray-300 bg-white/60 dark:bg-gray-800 hover:bg-gray-50/50 dark:hover:bg-gray-700 rounded-full shadow-md hover:shadow-lg transition-all duration-300 border border-gray-200 dark:border-gray-700 transform hover:scale-105"
-            >
-                <span>View full guide</span>
-                <Icon name="right-arrow" class="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </a>
-        </div>
-        <div class="flex flex-wrap justify-center gap-6 dark:text-white/90 text-gray-700 font-body">
-            <div class="flex items-center gap-2">
-                <Icon name="tabler-check" class="w-5 h-5" />
-                <span>100% Free</span>
-            </div>
-            <div class="flex items-center gap-2">
-                <Icon name="tabler-check" class="w-5 h-5" />
-                <span>No Credit Card</span>
-            </div>
-            <div class="flex items-center gap-2">
-                <Icon name="tabler-check" class="w-5 h-5" />
-                <span>Works Offline</span>
-            </div>
-            <div class="flex items-center gap-2">
-                <Icon name="tabler-check" class="w-5 h-5" />
-                <span>Your Data, Your Control</span>
-            </div>
-        </div>
-    </div>
+<section
+	id="download-dialcash"
+	aria-labelledby="final-cta-title"
+	class="overflow-hidden px-4 pb-0 pt-16 sm:px-6 sm:pt-20 lg:px-10 lg:pt-24"
+>
+	<div class="mx-auto max-w-6xl">
+		<div class="mx-auto max-w-3xl text-center">
+			<h2
+				id="final-cta-title"
+				class="font-titles text-4xl font-bold leading-tight tracking-tight text-gray-900 sm:text-5xl lg:text-6xl dark:text-white"
+			>
+				A clearer view of your money.
+			</h2>
+			<p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-gray-600 sm:text-lg dark:text-gray-300">
+				Bring accounts, income, and spending together with DialCash for Android.
+			</p>
+			<a
+				href="/download"
+				class="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+			>
+				<Icon name="tabler:download" class="size-5" />
+				Download DialCash
+			</a>
+		</div>
+
+		<div
+			role="img"
+			aria-label="A floating 3D arrangement of a wallet, cash, calculator, shield, and coin"
+			class="relative mx-auto mt-8 h-[25rem] max-w-6xl sm:mt-10 sm:h-[31rem] lg:h-[34rem]"
+		>
+			<div
+				class="float-item float-item--cash absolute left-[3%] top-[34%] z-10 w-[46%] sm:left-[7%] sm:top-[31%] sm:w-[31%]"
+			>
+				<img
+					src={cash.src}
+					width={cash.width}
+					height={cash.height}
+					alt=""
+					loading="lazy"
+					decoding="async"
+					class="block h-auto w-full"
+				/>
+			</div>
+			<div
+				class="float-item float-item--wallet absolute left-[27%] top-[14%] z-30 w-[50%] sm:left-[31%] sm:top-[6%] sm:w-[39%]"
+			>
+				<img
+					src={wallet.src}
+					width={wallet.width}
+					height={wallet.height}
+					alt=""
+					loading="lazy"
+					decoding="async"
+					class="block h-auto w-full"
+				/>
+			</div>
+			<div
+				class="float-item float-item--calculator absolute left-[58%] top-[36%] z-20 w-[41%] sm:left-[65%] sm:top-[29%] sm:w-[27%]"
+			>
+				<img
+					src={calculator.src}
+					width={calculator.width}
+					height={calculator.height}
+					alt=""
+					loading="lazy"
+					decoding="async"
+					class="block h-auto w-full"
+				/>
+			</div>
+			<div
+				class="float-item float-item--shield absolute left-[77%] top-[2%] z-10 w-[20%] sm:left-[77%] sm:top-0"
+			>
+				<img
+					src={shield.src}
+					width={shield.width}
+					height={shield.height}
+					alt=""
+					loading="lazy"
+					decoding="async"
+					class="block h-auto w-full"
+				/>
+			</div>
+			<div
+				class="float-item float-item--coin absolute left-[11%] top-[67%] z-40 w-[24%] sm:left-[18%] sm:top-[61%] sm:w-[18%]"
+			>
+				<img
+					src={coin.src}
+					width={coin.width}
+					height={coin.height}
+					alt=""
+					loading="lazy"
+					decoding="async"
+					class="block h-auto w-full"
+				/>
+			</div>
+		</div>
+	</div>
 </section>
+
+<style>
+	.float-item {
+		animation-duration: 6.8s;
+		animation-iteration-count: infinite;
+		animation-timing-function: ease-in-out;
+	}
+
+	.float-item--wallet {
+		animation-delay: -2.1s;
+		animation-name: float-wallet;
+	}
+
+	.float-item--cash {
+		animation-delay: -0.8s;
+		animation-name: float-cash;
+	}
+
+	.float-item--calculator {
+		animation-delay: -3.4s;
+		animation-name: float-calculator;
+	}
+
+	.float-item--shield {
+		animation-delay: -1.5s;
+		animation-name: float-shield;
+	}
+
+	.float-item--coin {
+		animation-delay: -4.2s;
+		animation-name: float-coin;
+	}
+
+	@keyframes float-wallet {
+		0%, 100% { transform: translateY(0) rotate(-1deg); }
+		50% { transform: translateY(-10px) rotate(1deg); }
+	}
+
+	@keyframes float-cash {
+		0%, 100% { transform: translateY(0) rotate(1deg); }
+		50% { transform: translateY(-8px) rotate(-1deg); }
+	}
+
+	@keyframes float-calculator {
+		0%, 100% { transform: translateY(0) rotate(1deg); }
+		50% { transform: translateY(-11px) rotate(-1deg); }
+	}
+
+	@keyframes float-shield {
+		0%, 100% { transform: translateY(0) rotate(-1deg); }
+		50% { transform: translateY(-7px) rotate(1deg); }
+	}
+
+	@keyframes float-coin {
+		0%, 100% { transform: translateY(0) rotate(-2deg); }
+		50% { transform: translateY(-9px) rotate(2deg); }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.float-item {
+			animation: none;
+		}
+	}
+</style>
