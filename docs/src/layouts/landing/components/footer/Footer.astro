@@ -1,281 +1,93 @@
 ---
-import { Icon } from "astro-icon/components";
-import logo from "@/assets/brand/light-logo.webp";
-import { GITHUB_LINKS, OWNER_RESOURCES, PROJECT } from "@/constants";
+import { GITHUB_LINKS, OWNER_RESOURCES } from "@/constants";
 import { LATEST_VERSION } from "@/constants/version";
+
+const linkGroups = [
+	{
+		title: "Community",
+		links: [
+			{ label: "GitHub", href: GITHUB_LINKS.REPO, external: true },
+			{ label: "Report an issue", href: GITHUB_LINKS.ISSUES, external: true },
+			{ label: "Contribute", href: GITHUB_LINKS.PULL_REQUESTS, external: true },
+			{ label: "Contact", href: `mailto:${OWNER_RESOURCES.EMAIL}`, external: false },
+		],
+	},
+	{
+		title: "Tutorials",
+		links: [
+			{ label: "All tutorials", href: "/tutorials", external: false },
+			{ label: "New transaction", href: "/tutorials/new-transaction", external: false },
+			{ label: "Creating an account", href: "/tutorials/creating-account", external: false },
+			{ label: "Transaction history", href: "/tutorials/transactions-history", external: false },
+		],
+	},
+	{
+		title: "Resources",
+		links: [
+			{ label: "Blog", href: "/blog", external: false },
+			{ label: "Changelog", href: GITHUB_LINKS.RELEASES, external: true },
+			{ label: "FAQ", href: "/faq", external: false },
+			{ label: "Support", href: "/support", external: false },
+			{ label: "Download", href: "/download", external: false },
+		],
+	},
+];
 ---
 
-<footer
-	class="relative bg-gray-900 dark:bg-black border-t border-gray-800 dark:border-gray-700 overflow-hidden"
->
-	<div
-		class="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-accent/25"
-	>
-	</div>
-
-	<div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-		<div
-			class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12"
-		>
-			<div class="space-y-4">
-				<div class="flex items-center space-x-3">
-					<div
-						class="size-20 bg-linear-to-r rounded-lg flex items-center justify-center"
-					>
-						<img
-							src={logo.src}
-							alt="DialCash"
-							class="object-contain"
-						/>
-					</div>
-					<span class="text-xl font-bold text-white"> DialCash </span>
-				</div>
-				<p class="text-gray-400 text-sm leading-relaxed">
-					Manage your accounts, finances, transactions, in one place.
-				</p>
-				<div class="flex items-center space-x-3 pt-2">
-					<a
-						href={GITHUB_LINKS.REPO}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="p-2 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors duration-200 group"
-						aria-label="GitHub Repository"
-					>
-						<Icon
-							name="github"
-							class="w-5 h-5 text-gray-400 group-hover:text-white transition-colors"
-						/>
-					</a>
-				</div>
-			</div>
-			<div>
-				<h3
-					class="text-white font-semibold mb-4 flex items-center gap-2"
-				>
-					<Icon name="account-group" class="w-5 h-5 text-green-500" />
-					Community
-				</h3>
-				<ul class="space-y-3">
-					<li>
-						<a
-							href={GITHUB_LINKS.REPO}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-gray-400 hover:text-white transition-colors duration-200 text-sm flex items-center gap-2 group"
-						>
-							<span
-								class="w-1 h-1 bg-gray-600 rounded-full group-hover:bg-green-500 transition-colors"
-							></span>
-							GitHub
-						</a>
-					</li>
-					<li>
-						<a
-							href={GITHUB_LINKS.ISSUES}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-gray-400 hover:text-white transition-colors duration-200 text-sm flex items-center gap-2 group"
-						>
-							<span
-								class="w-1 h-1 bg-gray-600 rounded-full group-hover:bg-green-500 transition-colors"
-							></span>
-							Report Issue
-						</a>
-					</li>
-					<li>
-						<a
-							href={GITHUB_LINKS.PULL_REQUESTS}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-gray-400 hover:text-white transition-colors duration-200 text-sm flex items-center gap-2 group"
-						>
-							<span
-								class="w-1 h-1 bg-gray-600 rounded-full group-hover:bg-green-500 transition-colors"
-							></span>
-							Collaborate
-						</a>
-					</li>
-					<li>
-						<a
-							href={`mailto:${OWNER_RESOURCES.EMAIL}`}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-gray-400 hover:text-white transition-colors duration-200 text-sm flex items-center gap-2 group"
-						>
-							<span
-								class="w-1 h-1 bg-gray-600 rounded-full group-hover:bg-green-500 transition-colors"
-							></span>
-							Contact Us
-						</a>
-					</li>
-				</ul>
-			</div>
-			<div>
-				<h3
-					class="text-white font-semibold mb-4 flex items-center gap-2"
-				>
-					<Icon name="school" class="w-5 h-5 text-blue-500" />
-					Tutorials
-				</h3>
-				<ul class="space-y-3">
-					<li>
-						<a
-							href="/tutorials"
-							class="text-gray-400 hover:text-white transition-colors duration-200 text-sm flex items-center gap-2 group"
-						>
-							<span
-								class="w-1 h-1 bg-gray-600 rounded-full group-hover:bg-blue-500 transition-colors"
-							></span>
-							All Tutorials
-						</a>
-					</li>
-					<li>
-						<a
-							href="/tutorials/new-transaction"
-							class="text-gray-400 hover:text-white transition-colors duration-200 text-sm flex items-center gap-2 group"
-						>
-							<span
-								class="w-1 h-1 bg-gray-600 rounded-full group-hover:bg-blue-500 transition-colors"
-							></span>
-							New Transaction
-						</a>
-					</li>
-					<li>
-						<a
-							href="/tutorials/creating-account"
-							class="text-gray-400 hover:text-white transition-colors duration-200 text-sm flex items-center gap-2 group"
-						>
-							<span
-								class="w-1 h-1 bg-gray-600 rounded-full group-hover:bg-blue-500 transition-colors"
-							></span>
-							Creating New Account
-						</a>
-					</li>
-					<li>
-						<a
-							href="/tutorials/transactions-history"
-							class="text-gray-400 hover:text-white transition-colors duration-200 text-sm flex items-center gap-2 group"
-						>
-							<span
-								class="w-1 h-1 bg-gray-600 rounded-full group-hover:bg-blue-500 transition-colors"
-							></span>
-							Income Tracking
-						</a>
-					</li>
-				</ul>
-			</div>
-			<div>
-				<h3
-					class="text-white font-semibold mb-4 flex items-center gap-2"
-				>
-					<Icon name="sparkles" class="w-5 h-5 text-yellow-500" />
-					Resources
-				</h3>
-				<ul class="space-y-3">
-					<li>
-						<a
-							href="/blog"
-							class="text-gray-400 hover:text-white transition-colors duration-200 text-sm flex items-center gap-2 group"
-						>
-							<span
-								class="w-1 h-1 bg-gray-600 rounded-full group-hover:bg-yellow-500 transition-colors"
-							></span>
-							Blog
-						</a>
-					</li>
-					<li>
-						<a
-							href={GITHUB_LINKS.RELEASES}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-gray-400 hover:text-white transition-colors duration-200 text-sm flex items-center gap-2 group"
-						>
-							<span
-								class="w-1 h-1 bg-gray-600 rounded-full group-hover:bg-yellow-500 transition-colors"
-							></span>
-							Changelog
-						</a>
-					</li>
-					<li>
-						<a
-							href="/faq"
-							class="text-gray-400 hover:text-white transition-colors duration-200 text-sm flex items-center gap-2 group"
-						>
-							<span
-								class="w-1 h-1 bg-gray-600 rounded-full group-hover:bg-yellow-500 transition-colors"
-							></span>
-							FAQ
-						</a>
-					</li>
-					<li>
-						<a
-							href="/support"
-							class="text-gray-400 hover:text-white transition-colors duration-200 text-sm flex items-center gap-2 group"
-						>
-							<span
-								class="w-1 h-1 bg-gray-600 rounded-full group-hover:bg-yellow-500 transition-colors"
-							></span>
-							Support
-						</a>
-					</li>
-					<li>
-						<a
-							href="/download"
-							class="text-gray-400 hover:text-white transition-colors duration-200 text-sm flex items-center gap-2 group"
-						>
-							<span
-								class="w-1 h-1 bg-gray-600 rounded-full group-hover:bg-yellow-500 transition-colors"
-							></span>
-							Download App
-						</a>
-					</li>
-				</ul>
-			</div>
-		</div>
-		<div class="pt-8 border-t border-gray-800">
-			<div
-				class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
+<footer class="border-t border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-950">
+	<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+		<div class="flex flex-col gap-5 border-b border-gray-200 pb-10 dark:border-gray-800 sm:gap-6 sm:pb-12">
+			<p class="max-w-md text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+				Manage your accounts, finances, and transactions in one place.
+			</p>
+			<a
+				href="/"
+				aria-label="DialCash home"
+				class="w-fit font-titles text-[clamp(3.5rem,16vw,11rem)] font-bold leading-[0.8] tracking-[-0.06em] text-gray-900 dark:text-white"
 			>
-				<div class="flex items-center gap-2 text-gray-400 text-sm">
-					<span>Created with</span>
-					<span class="text-red-500 animate-pulse">
-						<Icon name="heart" class="w-4 h-4" />
-					</span>
-					<span>by</span>
-					<a
-						href={GITHUB_LINKS.OWNER}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="inline-flex items-center gap-1.5 text-orange-500 hover:text-orange-300 font-medium transition-colors duration-200 group"
-					>
-						<Icon
-							name="github"
-							class="w-4 h-4 group-hover:scale-110 transition-transform"
-						/>
-						DialCash Team
-					</a>
-				</div>
-				<div
-					class="flex items-center gap-4 text-gray-400 text-sm flex-wrap justify-center"
+				DialCash
+			</a>
+		</div>
+
+		<nav aria-label="Footer navigation" class="grid grid-cols-2 gap-x-8 gap-y-10 py-10 sm:grid-cols-3 lg:gap-12">
+			{
+				linkGroups.map((group) => (
+					<div>
+						<h3 class="mb-4 text-sm font-semibold text-gray-900 dark:text-white">
+							{group.title}
+						</h3>
+						<ul class="space-y-3">
+							{group.links.map((link) => (
+								<li>
+									<a
+										href={link.href}
+										target={link.external ? "_blank" : undefined}
+										rel={link.external ? "noopener noreferrer" : undefined}
+										class="text-sm text-gray-600 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:text-gray-400 dark:hover:text-white"
+									>
+										{link.label}
+									</a>
+								</li>
+							))}
+						</ul>
+					</div>
+				))
+			}
+		</nav>
+
+		<div class="flex flex-col gap-3 border-t border-gray-200 pt-6 text-sm text-gray-500 dark:border-gray-800 dark:text-gray-400 sm:flex-row sm:items-center sm:justify-between">
+			<p>© 2025–2026 DialCash · v{LATEST_VERSION}</p>
+			<p>
+				Made by
+				<a
+					href={GITHUB_LINKS.OWNER}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="ml-1 font-medium text-gray-700 transition-colors hover:text-primary dark:text-gray-300 dark:hover:text-white"
 				>
-					<span>&copy; 2025 - 2026 DialCash</span>
-					<span class="text-gray-600">•</span>
-					<span
-						class="px-2 py-1 bg-gray-800 rounded text-xs font-mono"
-					>
-						v{LATEST_VERSION}
-					</span>
-					<span class="text-gray-600">•</span>
-					<a
-						href={GITHUB_LINKS.REPO}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="hover:text-white transition-colors duration-200"
-					>
-						Open Source
-					</a>
-				</div>
-			</div>
+					DialCash Team
+				</a>
+			</p>
 		</div>
 	</div>
 </footer>
