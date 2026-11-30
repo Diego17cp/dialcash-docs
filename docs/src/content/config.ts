@@ -5,10 +5,19 @@ const faqCollection = defineCollection({
     schema: z.object({
         title: z.string(),
         description: z.string(),
-        faqs: z.array(
+        sections: z.array(
             z.object({
-                question: z.string(),
-                answer: z.string(),
+                title: z.string(),
+                faqs: z.array(
+                    z.object({
+                        question: z.string(),
+                        answer: z.string(),
+                        relatedLink: z.object({
+                            href: z.string(),
+                            text: z.string(),
+                        }).optional(),
+                    })
+                ),
             })
         )
     })

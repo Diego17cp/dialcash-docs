@@ -1,67 +1,64 @@
 ---
-title: "Frequently Asked Questions about Dialcash"
-description: "Answers to the most common questions about Dialcash, the mobile app to control expenses and personal finances in a simple, fast, and offline way."
-faqs:
-  - question: "What is Dialcash and what is it for?"
-    answer: >
-      Dialcash is a mobile application designed to help you keep a clear and simple
-      track of your daily expenses and income. It allows you to record transactions,
-      analyze your money, and improve your personal finances without complications.
+title: "DialCash FAQ: Offline Expense Tracking, Privacy & Backups"
+description: "Get answers about DialCash for Android: tracking income and expenses offline, how your data is stored, backups, pricing, and getting started."
+sections:
+  - title: "Using DialCash"
+    faqs:
+      - question: "What can I track with DialCash?"
+        answer: >
+          Record expenses, income, and transfers between your own accounts. You can
+          organize transactions and review your balances and charts. Transactions are
+          entered manually; DialCash does not move money for you.
 
-  - question: "Is Dialcash a free application?"
-    answer: >
-      Yes. Dialcash is completely free and does not require subscriptions or hidden payments.
-      All its main features are available from the first moment.
+      - question: "How does DialCash calculate my budget?"
+        answer: >
+          Your overall budget is based on the balances and transactions in accounts
+          marked as main. Non-main account balances are tracked separately, and transfers
+          affect the total depending on the accounts involved.
+        relatedLink:
+          href: "/tutorials/understanding-budget"
+          text: "See how the budget is calculated"
 
-  - question: "Do I need an internet connection to use Dialcash?"
-    answer: >
-      No. Dialcash works offline. You can record your expenses and income
-      without connection and continue using the app normally.
+      - question: "Does DialCash connect to my bank or make payments?"
+        answer: >
+          DialCash is a personal finance tracker, not a bank or payment service. You
+          record the transactions you want to track; the app does not initiate bank
+          transfers or payments.
 
-  - question: "Where is my financial data stored?"
-    answer: >
-      All your information is saved locally on your device. Dialcash does not send
-      your data to external servers nor shares it with third parties.
+  - title: "Data & privacy"
+    faqs:
+      - question: "Does DialCash work without an internet connection?"
+        answer: >
+          Yes. DialCash works offline, so you can record and review your finances without
+          an internet connection.
 
-  - question: "Is Dialcash secure?"
-    answer: >
-      Yes. By not relying on the cloud or online accounts, your data remains under your
-      control. The information only exists on your phone.
+      - question: "Where is my financial data stored?"
+        answer: >
+          DialCash stores your data locally on your device. It does not use cloud accounts
+          or automatic cloud sync, so you are responsible for keeping a backup if you want
+          to move or recover your data.
 
-  - question: "Can I lose my data if I change phones?"
-    answer: >
-      If you change devices without making a backup, the data will not transfer
-      automatically. It is recommended to make periodic backups if the app allows it.
+      - question: "How do I back up my data or move to a new phone?"
+        answer: >
+          Create a backup in Settings → Data Backup and save the file somewhere you can
+          access from your new phone. After installing DialCash there, use Settings →
+          Restore Backup. Restoring replaces the data currently in the app.
+        relatedLink:
+          href: "/tutorials/backup-restore-data"
+          text: "Read the backup and recovery guide"
 
-  - question: "Who is Dialcash designed for?"
-    answer: >
-      Dialcash is designed for anyone who wants better control of their money: students,
-      freelancers, entrepreneurs, or any user looking to organize their personal finances.
+  - title: "Pricing & availability"
+    faqs:
+      - question: "Is DialCash free, and does it show ads?"
+        answer: >
+          Yes. DialCash is free, has no subscriptions or hidden payments, and does not
+          include ads.
 
-  - question: "What type of expenses can I record?"
-    answer: >
-      You can record any type of expense or income, from daily purchases to
-      recurring payments, without restrictions.
-
-  - question: "Does Dialcash replace a banking app?"
-    answer: >
-      No. Dialcash is not a banking app and does not handle real transactions. It is a
-      personal financial organization tool.
-
-  - question: "Does the app have advertising?"
-    answer: >
-      No. Dialcash does not include ads that interfere with the user experience.
-
-  - question: "On which platforms is Dialcash available?"
-    answer: >
-      Currently Dialcash is available as a mobile application. Availability
-      may vary depending on the operating system and future updates.
-
-  - question: "How do I start using Dialcash for the first time?"
-    answer: >
-      When you open the app, you can start recording your expenses immediately. It is not
-      necessary to create an account or perform complex configurations.
+      - question: "Which devices can run DialCash?"
+        answer: >
+          DialCash is currently available for Android. You can get it through the
+          download page.
+        relatedLink:
+          href: "/download"
+          text: "See Android download options"
 ---
-
-Dialcash is designed to be simple, fast, and accessible.  
-If you have more questions, visit our tutorials and guides pages, or contact us directly.
