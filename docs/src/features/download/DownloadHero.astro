@@ -1,133 +1,83 @@
 ---
-import { GITHUB_LINKS, PROJECT } from "@/constants";
+import { GITHUB_LINKS } from "@/constants";
 import { Icon } from "astro-icon/components";
+import wallet from "@/assets/illustrations/3d/wallet/wallet_perspective.png";
 ---
 
-<section class="relative pt-20 pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
-	<div class="absolute inset-0 pointer-events-none overflow-hidden">
-		<div
-			class="absolute top-20 -left-20 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl dark:bg-blue-600/10"
-		>
-		</div>
-		<div
-			class="absolute bottom-20 -right-20 size-125 bg-orange-400/20 rounded-full blur-3xl dark:bg-orange-600/10"
-		>
-		</div>
-		<div
-			class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-150 bg-linear-to-br from-blue-100/30 to-orange-100/30 dark:from-blue-900/10 dark:to-orange-900/10 rounded-full blur-3xl"
-		>
-		</div>
-	</div>
+<section class="px-4 pb-14 pt-16 sm:px-6 sm:pb-20 sm:pt-24 lg:px-8">
+	<div class="mx-auto max-w-6xl">
+		<div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(20rem,0.95fr)] lg:gap-16">
+			<div class="max-w-2xl">
+				<p class="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-primary">
+					Android app
+				</p>
+				<h1 class="font-titles text-4xl font-bold tracking-tight text-gray-950 dark:text-white sm:text-5xl lg:text-6xl">
+					Download DialCash for Android
+				</h1>
+				<p class="mt-6 max-w-xl text-lg leading-8 text-gray-600 dark:text-gray-300">
+					Get the latest Android APK from GitHub Releases. The installation guide below
+					walks through the steps and explains Android’s security prompts.
+				</p>
+				<div class="mt-8 flex flex-col gap-3 sm:flex-row">
+					<a
+						href={`${GITHUB_LINKS.RELEASES}/latest`}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 font-semibold text-white transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+					>
+						<Icon name="tabler-download" class="size-5" />
+						<span>Get the latest APK</span>
+						<Icon name="tabler:arrow-up-right" class="size-4" />
+					</a>
+					<a
+						href="#how-to-install"
+						class="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-md px-5 py-3 font-semibold text-gray-800 transition-colors hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary dark:text-gray-100 dark:hover:bg-gray-900"
+					>
+						Installation steps
+						<Icon name="tabler:arrow-down" class="size-4" />
+					</a>
+				</div>
+				<p class="mt-5 text-sm text-gray-500 dark:text-gray-400">
+					The button opens the latest release on GitHub, where you can choose its APK file.
+				</p>
+			</div>
 
-	<div class="relative max-w-5xl mx-auto">
-		<div class="text-center mb-12">
-			<span
-				class="inline-block px-4 py-2 mb-6 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full text-sm font-semibold"
-			>
-				<Icon
-					name="tabler-download"
-					class="w-4 h-4 inline-block mr-1"
-				/>
-				Free Download Available
-			</span>
-			<h1
-				class="text-4xl sm:text-5xl lg:text-6xl font-titles font-bold text-gray-900 dark:text-white mb-6"
-			>
-				Download Dialcash
-				<span
-					class="block text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-orange-500 dark:from-blue-400 dark:to-orange-400"
-				>
-					for Android
-				</span>
-			</h1>
-			<p
-				class="text-xl sm:text-2xl font-body text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-10"
-			>
-				Free expense tracking app to control your spending and income
-				directly from your phone
-			</p>
-			<div
-				class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12"
-			>
-				<a
-					href={`${GITHUB_LINKS.RELEASES}/latest`}
-					rel="noopener noreferrer"
-					target="_blank"
-					class="group relative inline-flex items-center justify-center gap-3 px-10 py-5 text-xl font-bold text-white bg-linear-to-r from-blue-600 to-orange-500 hover:from-blue-700 hover:to-accent rounded-full shadow-2xl hover:shadow-blue-500/50 dark:hover:shadow-blue-600/30 transition-all duration-300 transform hover:scale-105 min-w-70"
-				>
-					<div
-						class="absolute inset-0 bg-linear-to-r from-blue-600 to-accent rounded-full blur-xl opacity-50 group-hover:opacity-75 transition-opacity -z-10"
-					>
-					</div>
-					<Icon name="tabler-download" class="w-7 h-7" />
-					<span>Download APK</span>
-					<Icon
-						name="right-arrow"
-						class="w-6 h-6 group-hover:translate-x-1 transition-transform"
+			<figure class="relative mx-auto aspect-square w-full max-w-[28rem]">
+				<div class="wallet-float absolute inset-[6%]">
+					<img
+						src={wallet.src}
+						alt="Three-dimensional coral wallet with a blue clasp"
+						width={wallet.width}
+						height={wallet.height}
+						class="block h-full w-full object-contain"
+						fetchpriority="high"
+						decoding="async"
 					/>
-				</a>
-				<a
-					href="#how-to-install"
-					class="group inline-flex items-center justify-center gap-2 px-10 py-5 text-base font-semibold text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-full shadow-md hover:shadow-lg transition-all duration-300 border border-gray-200 dark:border-gray-700 transform hover:scale-105"
-				>
-					<Icon name="tabler-info-circle" class="w-5 h-5" />
-					<span>How to Install</span>
-					<Icon
-						name="tabler-arrow-down"
-						class="w-4 h-4 group-hover:translate-y-0.5 transition-transform"
-					/>
-				</a>
-			</div>
-			<div class="flex flex-wrap justify-center gap-4 sm:gap-6">
-				<div
-					class="flex items-center gap-2 px-4 py-2 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-full border border-gray-200 dark:border-gray-700"
-				>
-					<Icon
-						name="tabler-brand-android"
-						class="w-5 h-5 text-green-600 dark:text-green-400"
-					/>
-					<span
-						class="text-sm font-semibold text-gray-700 dark:text-gray-300"
-						>Android Only</span
-					>
 				</div>
-				<div
-					class="flex items-center gap-2 px-4 py-2 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-full border border-gray-200 dark:border-gray-700"
-				>
-					<Icon
-						name="tabler-free-rights"
-						class="w-5 h-5 text-blue-600 dark:text-blue-400"
-					/>
-					<span
-						class="text-sm font-semibold text-gray-700 dark:text-gray-300"
-						>100% Free</span
-					>
-				</div>
-				<div
-					class="flex items-center gap-2 px-4 py-2 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-full border border-gray-200 dark:border-gray-700"
-				>
-					<Icon
-						name="tabler-add-off"
-						class="w-5 h-5 text-orange-600 dark:text-orange-400"
-					/>
-					<span
-						class="text-sm font-semibold text-gray-700 dark:text-gray-300"
-						>No Ads</span
-					>
-				</div>
-				<div
-					class="flex items-center gap-2 px-4 py-2 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-full border border-gray-200 dark:border-gray-700"
-				>
-					<Icon
-						name="tabler-wifi-off"
-						class="w-5 h-5 text-purple-600 dark:text-purple-400"
-					/>
-					<span
-						class="text-sm font-semibold text-gray-700 dark:text-gray-300"
-						>Works Offline</span
-					>
-				</div>
-			</div>
+			</figure>
 		</div>
 	</div>
 </section>
+
+<style>
+	.wallet-float {
+		animation: float-wallet 6.8s ease-in-out infinite;
+		animation-delay: -2.1s;
+	}
+
+	@keyframes float-wallet {
+		0%,
+		100% {
+			transform: translateY(0) rotate(-1deg);
+		}
+		50% {
+			transform: translateY(-10px) rotate(1deg);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.wallet-float {
+			animation: none;
+		}
+	}
+</style>
